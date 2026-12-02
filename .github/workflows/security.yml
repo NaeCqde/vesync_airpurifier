@@ -132,11 +132,9 @@ jobs:
                   PROMPT
                   # The GITHUB_* file commands are taken from the agent and from the shell it starts: a prompt injection in the diff
                   # must not be able to append to $GITHUB_ENV (for example BASH_ENV) and so run code in the later steps that hold the
-                  # owner's token.
+                  # owner's token. GITHUB_ENV / GITHUB_PATH are also pointed at ignored files, so even a child process that reads
+                  # them cannot set the environment of the next step.
                   env -u GITHUB_ENV -u GITHUB_OUTPUT -u GITHUB_PATH -u GITHUB_STATE -u GITHUB_STEP_SUMMARY \
-                      # The agent must not set the environment of the next step (GITHUB_ENV / GITHUB_PATH):
-                      # a file of the pull request could otherwise make it write BASH_ENV there and run code
-                      # in the step that holds the token.
                       GITHUB_ENV="$RUNNER_TEMP/env.ignored" GITHUB_PATH="$RUNNER_TEMP/path.ignored" \
                       pi -p --no-session --provider opencode-go --model deepseek-v4.1-flash --thinking low \
                       --tools "read,grep,find,ls,edit,write,bash" \
@@ -165,10 +163,9 @@ jobs:
                       only if (1) is yes, (2) is no and (3) is yes. If in doubt: false. Post ONE short comment with the result
                       (`gh pr comment ${{ github.event.pull_request.number }} --body-file <file>`). Do not edit, commit, push or merge.
                   PROMPT
+                  # The agent must not set the environment of the next step (GITHUB_ENV / GITHUB_PATH): a file of the pull
+                  # request could otherwise make it write BASH_ENV there and run code in the step that holds the token.
                   env -u GITHUB_ENV -u GITHUB_OUTPUT -u GITHUB_PATH -u GITHUB_STATE -u GITHUB_STEP_SUMMARY \
-                      # The agent must not set the environment of the next step (GITHUB_ENV / GITHUB_PATH):
-                      # a file of the pull request could otherwise make it write BASH_ENV there and run code
-                      # in the step that holds the token.
                       GITHUB_ENV="$RUNNER_TEMP/env.ignored" GITHUB_PATH="$RUNNER_TEMP/path.ignored" \
                       pi -p --no-session --provider opencode-go --model deepseek-v4.1-flash --thinking low \
                       --tools "read,grep,find,ls,write,bash" \
@@ -304,10 +301,9 @@ jobs:
                   PROMPT
                   # No shell tool and no GH_TOKEN for this agent, and no GITHUB_* file commands either: nothing in the pull request can
                   # turn into a command or into an environment entry of a later step.
+                  # The agent must not set the environment of the next step (GITHUB_ENV / GITHUB_PATH): a file of the pull
+                  # request could otherwise make it write BASH_ENV there and run code in the step that holds the token.
                   env -u GITHUB_ENV -u GITHUB_OUTPUT -u GITHUB_PATH -u GITHUB_STATE -u GITHUB_STEP_SUMMARY \
-                      # The agent must not set the environment of the next step (GITHUB_ENV / GITHUB_PATH):
-                      # a file of the pull request could otherwise make it write BASH_ENV there and run code
-                      # in the step that holds the token.
                       GITHUB_ENV="$RUNNER_TEMP/env.ignored" GITHUB_PATH="$RUNNER_TEMP/path.ignored" \
                       pi -p --no-session --provider opencode-go --model deepseek-v4.1-flash --thinking low \
                       --tools "read,write" \
@@ -467,10 +463,9 @@ jobs:
                   # The GITHUB_* file commands are taken from the agent and from the shell it starts: a prompt injection from an alert,
                   # a Dependabot pull request or the code must not be able to append to $GITHUB_ENV (for example BASH_ENV) and so run
                   # code in the later steps that hold the owner's token.
+                  # The agent must not set the environment of the next step (GITHUB_ENV / GITHUB_PATH): a file of the pull
+                  # request could otherwise make it write BASH_ENV there and run code in the step that holds the token.
                   env -u GITHUB_ENV -u GITHUB_OUTPUT -u GITHUB_PATH -u GITHUB_STATE -u GITHUB_STEP_SUMMARY \
-                      # The agent must not set the environment of the next step (GITHUB_ENV / GITHUB_PATH):
-                      # a file of the pull request could otherwise make it write BASH_ENV there and run code
-                      # in the step that holds the token.
                       GITHUB_ENV="$RUNNER_TEMP/env.ignored" GITHUB_PATH="$RUNNER_TEMP/path.ignored" \
                       pi -p --no-session --provider opencode-go --model deepseek-v4.1-flash --thinking medium \
                       --tools "read,grep,find,ls,edit,write,bash" \
