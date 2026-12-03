@@ -105,6 +105,12 @@ app.get("/mode", async (c) => {
 app.all("/mode/:mode", async (c) => {
   const mode = c.req.param("mode");
 
+  // `tsvesync` (and Hono's error log) prints an invalid mode as it is: a control character such as a newline would let the
+  // caller forge log lines. No valid mode contains one, so reject them here instead of passing them to the library.
+  if (/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(mode)) {
+    return c.text("Bad Request", 400);
+  }
+
   console.info(
     "[INFO] Changing fan mode to " + JSON.stringify(mode) + " for device " + fan.deviceName,
   );
