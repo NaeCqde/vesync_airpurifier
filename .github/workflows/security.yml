@@ -135,6 +135,9 @@ jobs:
                   # owner's token. GITHUB_ENV / GITHUB_PATH are also pointed at ignored files, so even a child process that reads
                   # them cannot set the environment of the next step.
                       rm -f "$RUNNER_TEMP"/_runner_file_commands/* 2>/dev/null || true
+                  # The agent commits; give it an identity that is nobody else's account.
+                  git config user.name "Security Agent"
+                  git config user.email "ai-agent@nae.quest"
                   env -u GITHUB_ENV -u GITHUB_OUTPUT -u GITHUB_PATH -u GITHUB_STATE -u GITHUB_STEP_SUMMARY \
                       GITHUB_ENV="$RUNNER_TEMP/env.ignored" GITHUB_PATH="$RUNNER_TEMP/path.ignored" \
                       pi -p --no-session --provider opencode-go --model deepseek-v4.1-flash --thinking low \
@@ -167,6 +170,9 @@ jobs:
                   # The agent must not set the environment of the next step (GITHUB_ENV / GITHUB_PATH): a file of the pull
                   # request could otherwise make it write BASH_ENV there and run code in the step that holds the token.
                       rm -f "$RUNNER_TEMP"/_runner_file_commands/* 2>/dev/null || true
+                  # The agent commits; give it an identity that is nobody else's account.
+                  git config user.name "Security Agent"
+                  git config user.email "ai-agent@nae.quest"
                   env -u GITHUB_ENV -u GITHUB_OUTPUT -u GITHUB_PATH -u GITHUB_STATE -u GITHUB_STEP_SUMMARY \
                       GITHUB_ENV="$RUNNER_TEMP/env.ignored" GITHUB_PATH="$RUNNER_TEMP/path.ignored" \
                       pi -p --no-session --provider opencode-go --model deepseek-v4.1-flash --thinking low \
@@ -306,6 +312,9 @@ jobs:
                   # The agent must not set the environment of the next step (GITHUB_ENV / GITHUB_PATH): a file of the pull
                   # request could otherwise make it write BASH_ENV there and run code in the step that holds the token.
                       rm -f "$RUNNER_TEMP"/_runner_file_commands/* 2>/dev/null || true
+                  # The agent commits; give it an identity that is nobody else's account.
+                  git config user.name "Security Agent"
+                  git config user.email "ai-agent@nae.quest"
                   env -u GITHUB_ENV -u GITHUB_OUTPUT -u GITHUB_PATH -u GITHUB_STATE -u GITHUB_STEP_SUMMARY \
                       GITHUB_ENV="$RUNNER_TEMP/env.ignored" GITHUB_PATH="$RUNNER_TEMP/path.ignored" \
                       pi -p --no-session --provider opencode-go --model deepseek-v4.1-flash --thinking low \
@@ -469,6 +478,9 @@ jobs:
                   # The agent must not set the environment of the next step (GITHUB_ENV / GITHUB_PATH): a file of the pull
                   # request could otherwise make it write BASH_ENV there and run code in the step that holds the token.
                       rm -f "$RUNNER_TEMP"/_runner_file_commands/* 2>/dev/null || true
+                  # The agent commits; give it an identity that is nobody else's account.
+                  git config user.name "Security Agent"
+                  git config user.email "ai-agent@nae.quest"
                   env -u GITHUB_ENV -u GITHUB_OUTPUT -u GITHUB_PATH -u GITHUB_STATE -u GITHUB_STEP_SUMMARY \
                       GITHUB_ENV="$RUNNER_TEMP/env.ignored" GITHUB_PATH="$RUNNER_TEMP/path.ignored" \
                       pi -p --no-session --provider opencode-go --model deepseek-v4.1-flash --thinking medium \
